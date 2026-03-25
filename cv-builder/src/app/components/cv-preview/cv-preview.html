@@ -1,0 +1,52 @@
+<div class="preview-container">
+  <h2>תצוגה מקדימה של קורות החיים</h2>
+  
+  <div class="cv-paper">
+    <div class="header">
+      <h1>{{ data?.personal?.fullName || 'השם שלכם יופיע כאן' }}</h1>
+      <p>
+        <span *ngIf="data?.personal?.email">{{ data.personal.email }}</span>
+        <span *ngIf="data?.personal?.email && data.personal.phone"> | </span>
+        <span *ngIf="data?.personal?.phone">{{ data.personal.phone }}</span>
+      </p>
+    </div>
+
+    <hr *ngIf="data?.personal?.fullName || data?.personal?.email">
+
+    <div class="section" *ngIf="data?.personal?.description">
+      <h3>תמצית מקצועית</h3>
+      <p>{{ data.personal.description }}</p>
+    </div>
+
+    <div class="section" *ngIf="data?.education?.length > 0">
+      <h3>השכלה</h3>
+      
+      <div *ngFor="let edu of data.education" class="preview-item">
+        <div class="edu-header">
+          <strong>{{ edu.institution || 'שם המוסד' }}</strong>
+          <span class="edu-dates" *ngIf="edu.startDate">
+            ({{ edu.startDate }} - {{ edu.endDate || 'היום' }})
+          </span>
+        </div>
+        
+        <p class="edu-degree">
+          {{ edu.degree }} {{ edu.field ? 'ב' + edu.field : '' }}
+          <span *ngIf="edu.grade"> | ציון: {{ edu.grade }}</span>
+        </p>
+        
+        <div class="preview-courses" *ngIf="edu.courses && edu.courses.length > 0 && edu.courses[0] !== ''">
+           <strong>קורסים רלוונטיים: </strong>
+           <span *ngFor="let course of edu.courses; let last = last">
+             {{ course }}{{ !last ? ', ' : '' }}
+           </span>
+        </div>
+        <hr class="mini-hr">
+      </div>
+    </div>
+
+    <div *ngIf="!data?.personal?.fullName && (!data?.education || data.education.length === 0)" class="empty-msg">
+      <p>התחילו להקליד בטפסים כדי לראות את התוצאה כאן...</p>
+    </div>
+
+  </div>
+</div>

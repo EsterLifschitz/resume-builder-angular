@@ -1,0 +1,33 @@
+<main class="main-layout">
+  <div class="container">
+    
+    <header class="main-header">
+      <h1>מערכת ליצירת קורות חיים</h1>
+      <p>עצבו את העתיד המקצועי שלכם בקלות ובמהירות</p>
+    </header>
+
+    <div class="content-grid">
+      
+      <aside class="forms-side">
+        <div class="step-card">
+          <h2 class="step-title">שלב 1: פרטים אישיים</h2>
+          <app-personal-details (update)="updatePersonal($event)"></app-personal-details>
+        </div>
+
+        <div class="step-card">
+          <h2 class="step-title">שלב 2: השכלה וניסיון</h2>
+          <app-education (update)="updateEducation($event)"></app-education>
+        </div>
+      </aside>
+
+      <section class="preview-side">
+        <div class="sticky-preview">
+          <app-cv-preview [data]="cvData"></app-cv-preview>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<router-outlet></router-outlet>
